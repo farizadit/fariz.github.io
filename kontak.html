@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kontak - FarzTech</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">Farz<span>Tech</span></div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#fitur">Fitur</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+        <div class="hamburger">☰</div>
+      </div>
+    </nav>
+
+    <!-- SECTION KONTAK -->
+    <section class="kontak-section">
+      <form class="kontak-form" onsubmit="kirimWA(event)">
+        <h2>Hubungi Kami</h2>
+        <p>Isi form di bawah untuk memulai proyek Anda bersama kami.</p>
+
+        <input type="text" id="nama" placeholder="Nama Lengkap" required />
+        <input type="email" id="email" placeholder="Email Aktif" required />
+        <textarea id="pesan" placeholder="Kebutuhan Anda" required></textarea>
+
+        <button type="submit">Kirim</button>
+      </form>
+    </section>
+
+    <!-- JS MENU MOBILE -->
+    <script>
+      const burger = document.querySelector(".hamburger");
+      const navLinks = document.querySelector(".nav-links");
+
+      burger.onclick = () => {
+        navLinks.classList.toggle("show");
+      };
+    </script>
+    <script>
+      function kirimWA(event) {
+        event.preventDefault();
+
+        const nama = document.getElementById("nama").value;
+        const email = document.getElementById("email").value;
+        const pesan = document.getElementById("pesan").value;
+
+        const nomorWA = "6282186115579"; // GANTI jika perlu
+        const teks = `Halo FarzTech,%0A%0ANama: ${nama}%0AEmail: ${email}%0A%0AKebutuhan:%0A${pesan}`;
+
+        const url = `https://wa.me/${nomorWA}?text=${teks}`;
+
+        window.open(url, "_blank");
+      }
+    </script>
+  </body>
+</html>
